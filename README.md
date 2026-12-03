@@ -94,10 +94,7 @@ Top result for "a dog running on the beach", then a question about it:
 
 ## What didn't work
 
-- **Ollama via Homebrew** failed to install: the formula compiles a dependency (`mlx`) that requires the full Xcode app. Combined with the RAM a local vision model needs, this settled the choice of Gemini.
-- **Gemini model availability.** `gemini-2.5-flash` returns 404 for new API keys, and the newest models (`gemini-3.8-flash`, `gemini-3.7-flash`, `gemini-flash-latest`) often failed with 503 or 504 under demand. A comparison of 8 models on the same image and question (`experiments/compare_models.py`) showed `gemini-3.6-flash` and `gemini-3.5-flash` answering correctly in about 3.5 s, so `qa.py` tries those first, with a 10 s timeout per model, the library's silent retries turned off, and a fallback list.
-- **Hosting on Hugging Face.** A free Static Space can't run the app, because CLIP and the Gemini call need a Python server, and Gradio Spaces now require a paid plan.
-- **Local setup on macOS:** the default `python` was Python 2.7, so the project uses a Python 3.12 virtual environment.
-- **Recall@1 understates quality:** Flickr8k has many near-duplicate scenes, and only the caption's original image counts as correct.
+- **Ollama via Homebrew** failed to install (it needs the full Xcode app to compile), and a local vision model would also need several GB of RAM, so the Q&A uses Gemini.
+- **Gemini availability.** `gemini-2.5-flash` is retired for new API keys, and the newest models often returned 503/504 under load. After comparing 8 models (`experiments/compare_models.py`), `qa.py` uses `gemini-3.6-flash` first, with a 10 s timeout and fallback models.
 
 Flickr8k is provided for research use.
