@@ -1,0 +1,8 @@
+open_clip_torch
+pillow
+numpy
+pandas
+tqdm
+gradio==6.33.0
+google-genai
+python-dotenv

@@ -1,0 +1,8 @@
+.env
+.venv/
+data/
+embeddings/
+deploy/
+__pycache__/
+*.zip
+.DS_Store
